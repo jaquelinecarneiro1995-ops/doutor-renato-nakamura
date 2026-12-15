@@ -1,0 +1,1398 @@
+/* ==========================================================================
+   DR. RENATO NAKAMURA — OTORRINOLARINGOLOGIA CLÍNICA
+   Identidade Visual: "Luminous Tide 2027"
+   ========================================================================== */
+
+:root {
+  /* Paleta Estrita — Luminous Tide 2027 */
+  --bg-saline: #F6F8F8;       /* Branco Salino: fundo principal claro */
+  --bg-mineral: #EFE4D6;      /* Areia Mineral: fundo secundário e cards suaves */
+  --ocean-deep: #135D74;      /* Azul Oceano Profundo: primária, títulos, ícones, bordas */
+  --abyssal-night: #092D3E;   /* Abissal Noturno: textos corridos, base Hero e rodapé */
+  --luminous-teal: #289FB8;   /* Azul Luminoso / Turquesa: CTAs e links ativos */
+  --luminous-teal-hover: #35B0CA;
+  --botanical-green: #A8C982; /* Verde Botânico Suave: selos, tags e detalhes orgânicos */
+  --border-subtle: #C5DCE1;   /* Bordas e divisores sutis */
+
+  /* Gradientes Estratégicos */
+  --grad-hero: linear-gradient(135deg, #092D3E 0%, #135D74 60%, #1E7E96 100%);
+  --grad-light: linear-gradient(180deg, #F6F8F8 0%, #E6EFF1 100%);
+
+  /* Superfícies Translúcidas */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+
+  /* Tipografia */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Espaçamento e Forma */
+  --container-max: 1160px;
+  --header-height: 76px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --transition-smooth: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base (Mobile-First) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--abyssal-night);
+  background-color: var(--bg-saline);
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ==========================================================================
+   BOTÕES & SUPERFÍCIES TRANSLÚCIDAS
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  padding: 0.78rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-smooth),
+    border-color var(--transition-smooth),
+    color var(--transition-smooth),
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.btn:focus-visible,
+.faq-trigger:focus-visible,
+.nav-toggle:focus-visible,
+.file-trigger:focus-visible,
+.media-slot-frame:focus-within {
+  outline: 2px solid var(--luminous-teal);
+  outline-offset: 3px;
+}
+
+/* Botão CTA principal (#289FB8 com texto #092D3E para contraste WCAG AA >= 4.6:1) */
+.btn-cta {
+  background-color: var(--luminous-teal);
+  border-color: var(--luminous-teal);
+  color: var(--abyssal-night);
+}
+
+.btn-cta:hover {
+  background-color: var(--luminous-teal-hover);
+  border-color: var(--luminous-teal-hover);
+  color: var(--abyssal-night);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(9, 45, 62, 0.16);
+}
+
+.btn-outline-light {
+  background-color: rgba(246, 248, 248, 0.06);
+  border-color: var(--border-subtle);
+  color: #FFFFFF;
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(246, 248, 248, 0.14);
+  border-color: var(--botanical-green);
+  color: #FFFFFF;
+}
+
+.btn-lg {
+  padding: 0.95rem 1.65rem;
+  font-size: 0.96875rem;
+}
+
+.btn-xl {
+  padding: 1.05rem 2rem;
+  font-size: 1rem;
+}
+
+.btn-link-muted {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0.4rem;
+  color: var(--ocean-deep);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.glass-card {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   ARABESCOS CLÁSSICOS & ORNAMENTOS EDITORIAIS (SVG INLINE)
+   ========================================================================== */
+.arabesque {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* 4 Cantos Simétricos — Hero e Rodapé (18% a 25% de opacidade) */
+.hero-corner {
+  width: 175px;
+  height: 175px;
+  opacity: 0.22;
+}
+
+.hero-corner.corner-tl {
+  top: 6px;
+  left: 6px;
+}
+
+.hero-corner.corner-tr {
+  top: 6px;
+  right: 6px;
+  transform: scaleX(-1);
+}
+
+.hero-corner.corner-bl {
+  bottom: 6px;
+  left: 6px;
+  transform: scaleY(-1);
+}
+
+.hero-corner.corner-br {
+  bottom: 6px;
+  right: 6px;
+  transform: scale(-1);
+}
+
+/* Divisor ornamental centralizado no Hero */
+.hero-ornament {
+  max-width: 340px;
+  margin-bottom: 1.9rem;
+}
+
+.hero-ornament svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Ornamentos clássicos horizontais entre/nos cabeçalhos das seções */
+.section-ornament {
+  width: 100%;
+  max-width: 260px;
+  margin-block: 0.25rem 1.1rem;
+}
+
+.section-ornament svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Arabescos clássicos nos 4 cantos das molduras de Vídeo e Formação */
+.frame-flourish {
+  width: 96px;
+  height: 96px;
+  opacity: 0.34;
+  z-index: 2;
+}
+
+.frame-flourish.frame-tl {
+  top: -18px;
+  left: -18px;
+}
+
+.frame-flourish.frame-tr {
+  top: -18px;
+  right: -18px;
+  transform: scaleX(-1);
+}
+
+.frame-flourish.frame-bl {
+  bottom: -18px;
+  left: -18px;
+  transform: scaleY(-1);
+}
+
+.frame-flourish.frame-br {
+  bottom: -18px;
+  right: -18px;
+  transform: scale(-1);
+}
+
+/* ==========================================================================
+   SEÇÕES & CABEÇALHOS
+   ========================================================================== */
+.section {
+  position: relative;
+  padding-block: 4.5rem;
+  overflow: hidden;
+}
+
+.section-light {
+  background-color: var(--bg-saline);
+}
+
+.section-light-band {
+  background: var(--grad-light);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-mineral {
+  background-color: var(--bg-mineral);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 2.75rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--abyssal-night);
+  background-color: rgba(168, 201, 130, 0.34);
+  border: 1px solid rgba(168, 201, 130, 0.75);
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  line-height: 1.12;
+  color: var(--ocean-deep);
+  margin-bottom: 0.55rem;
+}
+
+.section-lead {
+  font-size: 1.03125rem;
+  color: var(--abyssal-night);
+}
+
+.body-text {
+  color: var(--abyssal-night);
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   1. NAVBAR FIXA MINIMALISTA
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(246, 248, 248, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 0 9px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--ocean-deep);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+.primary-nav {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  background-color: var(--bg-saline);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.25rem 1.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transform: translateY(-16px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.primary-nav.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.55rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--abyssal-night);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--ocean-deep);
+}
+
+.nav-cta {
+  width: 100%;
+}
+
+/* ==========================================================================
+   2. HERO / ABERTURA (100% TIPOGRÁFICO)
+   ========================================================================== */
+.hero {
+  position: relative;
+  background: var(--grad-hero);
+  color: var(--bg-saline);
+  padding-block: 4.75rem 3.75rem;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 840px;
+  margin-inline: 0;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--abyssal-night);
+  background-color: var(--botanical-green);
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.35rem, 6vw, 4.1rem);
+  line-height: 1.07;
+  color: #FFFFFF;
+  margin-bottom: 1.35rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  line-height: 1.7;
+  color: rgba(246, 248, 248, 0.92);
+  max-width: 680px;
+  margin-bottom: 1.6rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 3rem;
+}
+
+.hero-credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid rgba(197, 220, 225, 0.38);
+}
+
+.credential-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--bg-saline);
+}
+
+.credential-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--botanical-green);
+  box-shadow: 0 0 0 3px rgba(168, 201, 130, 0.25);
+  flex-shrink: 0;
+}
+
+.credential-divider {
+  display: none;
+}
+
+/* ==========================================================================
+   3. SEÇÃO ÁREAS DE CUIDADO CLÍNICO (#care)
+   ========================================================================== */
+.care-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+.care-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  padding: 1.85rem 1.65rem 1.75rem;
+  overflow: hidden;
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.care-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ocean-deep);
+  box-shadow: 0 14px 28px rgba(19, 93, 116, 0.08);
+}
+
+.care-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ocean-deep) 0%, var(--luminous-teal) 60%, var(--botanical-green) 100%);
+}
+
+.care-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background-color: var(--bg-mineral);
+  margin-bottom: 1.25rem;
+}
+
+.care-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.care-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--ocean-deep);
+  margin-bottom: 0.7rem;
+}
+
+.care-card-text {
+  font-size: 0.95rem;
+  color: var(--abyssal-night);
+}
+
+/* ==========================================================================
+   4. SEÇÃO ESPAÇO PARA VÍDEO (#video)
+   ========================================================================== */
+.video-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.editorial-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.4rem;
+}
+
+.editorial-bullets li {
+  position: relative;
+  padding-left: 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ocean-deep);
+}
+
+.editorial-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--luminous-teal);
+  background-color: var(--botanical-green);
+  border-radius: 50%;
+}
+
+.video-frame-wrap {
+  position: relative;
+}
+
+.video-card {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--ocean-deep);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+}
+
+.video-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius-md) - 4px);
+  overflow: hidden;
+  background: var(--grad-light);
+  border: 1px dashed var(--border-subtle);
+}
+
+.presentation-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--abyssal-night);
+}
+
+.video-empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--grad-light);
+  transition: opacity 0.25s ease;
+}
+
+.video-stage.has-video .video-empty-state {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video-placeholder-icon {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 0.85rem;
+}
+
+.video-placeholder-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ocean-deep);
+  margin-bottom: 0.35rem;
+}
+
+.video-placeholder-hint {
+  font-size: 0.84rem;
+  color: var(--abyssal-night);
+  max-width: 34ch;
+}
+
+.video-placeholder-hint code {
+  font-size: 0.8rem;
+  padding: 0.1rem 0.38rem;
+  background-color: var(--bg-mineral);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--ocean-deep);
+}
+
+.video-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 0.25rem 0.2rem;
+}
+
+.video-status {
+  font-size: 0.8125rem;
+  color: var(--abyssal-night);
+}
+
+.video-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.file-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ocean-deep);
+  background-color: var(--bg-saline);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.file-trigger:hover {
+  border-color: var(--luminous-teal);
+  background-color: var(--bg-mineral);
+}
+
+.file-trigger svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ==========================================================================
+   5. SEÇÃO GALERIA DO CONSULTÓRIO (#consultorio — SLOTS VAZIOS 4:3)
+   ========================================================================== */
+.gallery-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.media-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.media-slot-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px dashed var(--ocean-deep);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.media-slot-frame:hover {
+  border-color: var(--luminous-teal);
+  transform: translateY(-2px);
+}
+
+.slot-corner-arabesque {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.slot-corner-arabesque.top-left {
+  top: 6px;
+  left: 6px;
+}
+
+.slot-corner-arabesque.bottom-right {
+  right: 6px;
+  bottom: 6px;
+}
+
+.slot-empty-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.25rem;
+}
+
+.slot-camera-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-saline);
+  margin-bottom: 0.85rem;
+}
+
+.slot-camera-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.slot-caption {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ocean-deep);
+  line-height: 1.2;
+}
+
+.slot-subcaption {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--abyssal-night);
+  opacity: 0.78;
+  margin-top: 0.3rem;
+}
+
+.slot-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.media-slot.is-filled .media-slot-frame {
+  border-style: solid;
+  border-color: var(--ocean-deep);
+}
+
+.media-slot.is-filled .slot-empty-content {
+  display: none;
+}
+
+.slot-reset-btn {
+  align-self: flex-end;
+  background-color: var(--glass-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.28rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ocean-deep);
+  cursor: pointer;
+}
+
+.slot-reset-btn:hover {
+  border-color: var(--luminous-teal);
+}
+
+/* ==========================================================================
+   6. SEÇÃO SOBRE A FORMAÇÃO (#formacao — ÚNICA COM dr-renato-nakamura.jpg)
+   ========================================================================== */
+.formation-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.formation-media {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+.portrait-frame {
+  position: relative;
+  z-index: 1;
+}
+
+.portrait-offset-border {
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border: 1.5px solid var(--ocean-deep);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.portrait-figure {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-mineral);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.crm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.crm-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--botanical-green);
+  border-radius: 999px;
+  background-color: var(--botanical-green);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--abyssal-night);
+}
+
+.trajectory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-block: 1.5rem 2rem;
+  padding: 1.35rem 1.35rem;
+  border-radius: var(--radius-md);
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+}
+
+.trajectory-item {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.trajectory-marker {
+  width: 9px;
+  height: 9px;
+  margin-top: 0.45rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--ocean-deep);
+  background-color: var(--botanical-green);
+}
+
+.trajectory-item strong {
+  display: block;
+  font-size: 0.96875rem;
+  font-weight: 600;
+  color: var(--ocean-deep);
+}
+
+.trajectory-item span {
+  display: block;
+  font-size: 0.885rem;
+  color: var(--abyssal-night);
+}
+
+/* ==========================================================================
+   7. SEÇÃO FAQ ACORDEÃO INTERATIVO (#faq)
+   ========================================================================== */
+.faq-container {
+  max-width: 860px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  padding: 0.5rem 1.5rem;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-item:last-child {
+  border-bottom: 0;
+}
+
+.faq-heading {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.35rem 0.25rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.22rem, 2.5vw, 1.45rem);
+  line-height: 1.25;
+  color: var(--ocean-deep);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.faq-trigger:hover,
+.faq-trigger[aria-expanded="true"] {
+  color: var(--abyssal-night);
+}
+
+.faq-icon {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-saline);
+  border-radius: 50%;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-trigger[aria-expanded="true"] .faq-icon {
+  border-color: var(--luminous-teal);
+  background-color: rgba(168, 201, 130, 0.28);
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 1.5px;
+  background-color: var(--ocean-deep);
+  transform: translate(-50%, -50%);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-trigger[aria-expanded="true"] .faq-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-panel-inner p {
+  padding: 0 0.25rem 1.45rem;
+  font-size: 0.96875rem;
+  color: var(--abyssal-night);
+  max-width: 72ch;
+}
+
+/* ==========================================================================
+   8. SEÇÃO FINAL DE AGENDAMENTO & RODAPÉ ÉTICO (#contato)
+   ========================================================================== */
+.section-contact {
+  position: relative;
+  background: var(--grad-hero);
+  color: var(--bg-saline);
+  padding-top: 4.75rem;
+  overflow: hidden;
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-header {
+  max-width: 700px;
+  margin-bottom: 2.5rem;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.6vw, 3rem);
+  line-height: 1.1;
+  color: #FFFFFF;
+  margin-bottom: 0.75rem;
+}
+
+.contact-subtitle {
+  font-size: 1.03125rem;
+  color: rgba(246, 248, 248, 0.9);
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  margin-bottom: 2.5rem;
+}
+
+.contact-card {
+  background-color: rgba(246, 248, 248, 0.09);
+  border: 1px solid rgba(197, 220, 225, 0.42);
+  border-radius: var(--radius-md);
+  padding: 1.45rem 1.4rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.contact-card-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--botanical-green);
+  margin-bottom: 0.55rem;
+}
+
+.contact-card-value {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #FFFFFF;
+}
+
+.contact-cta-wrap {
+  margin-bottom: 3.75rem;
+}
+
+.ethical-footer {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(9, 45, 62, 0.45);
+  border-top: 1px solid rgba(197, 220, 225, 0.32);
+  padding-block: 1.75rem 2.25rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-logo {
+  height: 48px;
+  width: auto;
+  align-self: flex-start;
+  margin-bottom: 0.35rem;
+}
+
+.footer-brand {
+  font-size: 0.875rem;
+  color: #FFFFFF;
+}
+
+.footer-cfm {
+  font-size: 0.78125rem;
+  line-height: 1.6;
+  color: rgba(246, 248, 248, 0.82);
+  max-width: 82ch;
+}
+
+/* ==========================================================================
+   ANIMAÇÕES SUAVES (SCROLL REVEAL)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .faq-panel,
+  .btn,
+  .care-card,
+  .media-slot-frame {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINTS RESPONSIVOS (MOBILE-FIRST)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+
+  .brand-logo {
+    height: 52px;
+  }
+
+  .hero-corner {
+    width: 210px;
+    height: 210px;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .care-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .section {
+    padding-block: 5.75rem;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .primary-nav {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 0;
+    background: transparent;
+    border-bottom: 0;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.4rem;
+  }
+
+  .nav-link {
+    padding: 0.35rem 0;
+    border-bottom: 1.5px solid transparent;
+    font-size: 0.9rem;
+  }
+
+  .nav-link:hover {
+    color: var(--ocean-deep);
+    border-bottom-color: var(--luminous-teal);
+  }
+
+  .nav-cta {
+    width: auto;
+    padding: 0.65rem 1.25rem;
+  }
+
+  .hero {
+    padding-block: 6.25rem 4.75rem;
+  }
+
+  .hero-credentials {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .credential-divider {
+    display: block;
+    width: 1px;
+    height: 18px;
+    background-color: rgba(197, 220, 225, 0.45);
+  }
+
+  .video-layout {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3.5rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .formation-layout {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 4.25rem;
+  }
+
+  .contact-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1140px) {
+  .care-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
