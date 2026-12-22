@@ -5,9 +5,11 @@
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
   initScrollReveal();
+  initScrollDynamics();
   initFaqAccordion();
-  initVideoPreview();
+  initVideoGallery();
   initClinicGallerySlots();
+  initCopyPhone();
 });
 
 /**
@@ -116,76 +118,47 @@ function initFaqAccordion() {
 }
 
 /**
- * Controle do espaço de vídeo: detecta arquivo padrão local (video-apresentacao.mp4)
- * e permite testar qualquer vídeo selecionado pelo usuário via input discreto.
+ * Controle da grade de vídeos (#video): ativa controles e reprodução ao clicar
+ * no banner e pausa automaticamente os demais players para evitar sobreposição.
  */
-function initVideoPreview() {
-  const stage = document.getElementById("video-stage");
-  const video = document.getElementById("presentation-video");
-  const fileInput = document.getElementById("video-file-input");
-  const statusEl = document.getElementById("video-status");
-  const clearBtn = document.getElementById("video-clear-btn");
+function initVideoGallery() {
+  const frames = Array.from(document.querySelectorAll(".video-poster-frame"));
+  if (!frames.length) return;
 
-  if (!stage || !video || !fileInput || !statusEl || !clearBtn) return;
+  const videos = frames
+    .map((frame) => frame.querySelector(".vertical-video"))
+    .filter(Boolean);
 
-  let activeObjectUrl = null;
-  const defaultSource = video.querySelector("source");
-  const defaultSrcValue = defaultSource ? defaultSource.getAttribute("src") : "";
+  frames.forEach((frame) => {
+    const video = frame.querySelector(".vertical-video");
+    const overlayBtn = frame.querySelector(".video-play-overlay");
+    if (!video || !overlayBtn) return;
 
-  const revokeActiveUrl = () => {
-    if (activeObjectUrl) {
-      URL.revokeObjectURL(activeObjectUrl);
-      activeObjectUrl = null;
-    }
-  };
+    const startVideo = () => {
+      videos.forEach((otherVideo) => {
+        if (otherVideo !== video && !otherVideo.paused) {
+          otherVideo.pause();
+        }
+      });
 
-  const showEmptyOverlay = (message) => {
-    stage.classList.remove("has-video");
-    statusEl.textContent = message;
-  };
+      frame.classList.add("is-activated");
+      video.controls = true;
+      video.play().catch(() => {
+        // Caso o navegador bloqueie autoplay programático, controles permanecem visíveis
+      });
+    };
 
-  video.addEventListener("loadedmetadata", () => {
-    stage.classList.add("has-video");
-    if (!activeObjectUrl) {
-      statusEl.textContent = "Reproduzindo vídeo padrão do consultório";
-    }
-  });
+    overlayBtn.addEventListener("click", startVideo);
 
-  if (defaultSource) {
-    defaultSource.addEventListener("error", () => {
-      if (!activeObjectUrl) {
-        showEmptyOverlay("Aguardando arquivo de vídeo local");
-      }
+    video.addEventListener("play", () => {
+      frame.classList.add("is-activated");
+      video.controls = true;
+      videos.forEach((otherVideo) => {
+        if (otherVideo !== video && !otherVideo.paused) {
+          otherVideo.pause();
+        }
+      });
     });
-  }
-
-  fileInput.addEventListener("change", (event) => {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-
-    revokeActiveUrl();
-    activeObjectUrl = URL.createObjectURL(file);
-
-    video.src = activeObjectUrl;
-    video.load();
-    stage.classList.add("has-video");
-    statusEl.textContent = `Pré-visualização: ${file.name}`;
-    clearBtn.classList.remove("hidden");
-  });
-
-  clearBtn.addEventListener("click", () => {
-    revokeActiveUrl();
-    fileInput.value = "";
-    video.pause();
-    video.removeAttribute("src");
-
-    if (defaultSource && defaultSrcValue) {
-      defaultSource.setAttribute("src", defaultSrcValue);
-    }
-
-    video.load();
-    clearBtn.classList.add("hidden");
-    showEmptyOverlay("Nenhum vídeo local selecionado");
   });
 }
 
@@ -230,8 +203,161 @@ function initClinicGallerySlots() {
       previewImg.classList.remove("hidden");
       resetBtn.classList.remove("hidden");
       slot.classList.add("is-filled");
+      showToast("Imagem carregada na pré-visualização.", "success");
     });
 
-    resetBtn.addEventListener("click", clearSlot);
+    resetBtn.addEventListener("click", () => {
+      clearSlot();
+      showToast("Imagem removida do quadro.", "info");
+    });
+  });
+}
+
+/**
+ * Exibe notificação flutuante discreta para feedbacks visuais de interação.
+ */
+let toastTimeoutId = null;
+
+function showToast(message, variant = "info") {
+  const toast = document.getElementById("ui-toast");
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.remove("is-success", "is-info", "is-visible");
+  toast.classList.add(variant === "success" ? "is-success" : "is-info");
+
+  // Reinicia transição caso já esteja visível
+  void toast.offsetWidth;
+  toast.classList.add("is-visible");
+
+  if (toastTimeoutId) {
+    clearTimeout(toastTimeoutId);
+  }
+
+  toastTimeoutId = setTimeout(() => {
+    toast.classList.remove("is-visible");
+  }, 3400);
+}
+
+/**
+ * Efeito Parallax suave em camadas, barra de progresso de leitura e link ativo na navbar.
+ */
+function initScrollDynamics() {
+  const header = document.querySelector(".site-header");
+  const progressBar = document.getElementById("scroll-progress-bar");
+  const parallaxItems = Array.from(document.querySelectorAll("[data-parallax]"));
+  const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+  const sections = navLinks
+    .map((link) => {
+      const id = link.getAttribute("href").slice(1);
+      const target = document.getElementById(id);
+      return target ? { link, target } : null;
+    })
+    .filter(Boolean);
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let ticking = false;
+
+  const updateOnScroll = () => {
+    ticking = false;
+    const scrollY = window.scrollY || window.pageYOffset;
+    const docHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    if (header) {
+      header.classList.toggle("is-scrolled", scrollY > 18);
+    }
+
+    if (progressBar && docHeight > 0) {
+      const progress = Math.min(1, Math.max(0, scrollY / docHeight));
+      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (sections.length) {
+      const marker = scrollY + 140;
+      let activeEntry = null;
+      sections.forEach((entry) => {
+        if (entry.target.offsetTop <= marker) {
+          activeEntry = entry;
+        }
+      });
+      sections.forEach((entry) => {
+        entry.link.classList.toggle("is-active", entry === activeEntry);
+      });
+    }
+
+    if (!prefersReducedMotion && parallaxItems.length) {
+      const viewportCenter = window.innerHeight / 2;
+      parallaxItems.forEach((el) => {
+        const speed = parseFloat(el.dataset.parallax || "0");
+        if (!speed) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+
+        const elCenter = rect.top + rect.height / 2;
+        const offsetFromCenter = elCenter - viewportCenter;
+        const rawShift = -offsetFromCenter * speed;
+        const clampedShift = Math.max(-42, Math.min(42, rawShift));
+        el.style.setProperty("--parallax-y", `${clampedShift.toFixed(2)}px`);
+      });
+    }
+  };
+
+  const requestTick = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateOnScroll);
+    }
+  };
+
+  updateOnScroll();
+  window.addEventListener("scroll", requestTick, { passive: true });
+  window.addEventListener("resize", requestTick, { passive: true });
+}
+
+/**
+ * Botão de cópia rápida do telefone do consultório com feedback visual.
+ */
+function initCopyPhone() {
+  const copyBtns = document.querySelectorAll("[data-copy-phone]");
+  if (!copyBtns.length) return;
+
+  copyBtns.forEach((btn) => {
+    const labelSpan = btn.querySelector("span");
+    const defaultLabel = labelSpan ? labelSpan.textContent : "Copiar";
+    let resetTimer = null;
+
+    btn.addEventListener("click", async () => {
+      const phone = btn.getAttribute("data-copy-phone") || "";
+      if (!phone) return;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(phone);
+        } else {
+          const tempInput = document.createElement("input");
+          tempInput.value = phone;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        }
+
+        btn.classList.add("is-copied");
+        if (labelSpan) labelSpan.textContent = "Copiado ✓";
+        showToast(`Telefone ${phone} copiado.`, "success");
+
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          btn.classList.remove("is-copied");
+          if (labelSpan) labelSpan.textContent = defaultLabel;
+        }, 2200);
+      } catch {
+        showToast(`Telefone do Instituto: ${phone}`, "info");
+      }
+    });
   });
 }

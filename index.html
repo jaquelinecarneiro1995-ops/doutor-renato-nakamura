@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. Renato Nakamura | Otorrinolaringologia Clínica — Adulto e Infantil</title>
+  <title>Doutor Renato Nakamura | Especialista em Cabeça e Pescoço</title>
   <meta
     name="description"
-    content="Atendimento médico em otorrinolaringologia clínica para adultos e crianças. Investigação diagnóstica completa para ouvido, nariz, garganta e distúrbios do sono."
+    content="Atendimento médico para todas as idades em Dracena — Doutor Renato Nakamura, Especialista em Cabeça e Pescoço e Otorrinolaringologia (FAMEMA). Avaliação completa para ouvido, nariz, garganta, tireoide e cabeça e pescoço."
   />
 
   <!-- Ícone do logotipo na miniatura / aba do navegador -->
@@ -29,8 +29,8 @@
        ========================================================= -->
   <header class="site-header" id="topo">
     <div class="container header-inner">
-      <a href="#topo" class="brand" aria-label="Dr. Renato Nakamura — Otorrinolaringologia Clínica (Início)">
-        <svg class="brand-logo" viewBox="0 0 540 128" fill="none" role="img" aria-label="Dr. Renato Nakamura — Otorrinolaringologia Clínica">
+      <a href="#topo" class="brand" aria-label="Doutor Renato Nakamura — Especialista em Cabeça e Pescoço (Início)">
+        <svg class="brand-logo" viewBox="0 0 600 128" fill="none" role="img" aria-label="Doutor Renato Nakamura — Especialista em Cabeça e Pescoço">
           <g transform="translate(8, 12)">
             <circle cx="52" cy="52" r="48" stroke="#135D74" stroke-width="1.8" />
             <circle cx="52" cy="52" r="42" stroke="#C5DCE1" stroke-width="1.2" stroke-dasharray="3 3" />
@@ -41,11 +41,11 @@
             <text x="52" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="34" letter-spacing="1.5" fill="#135D74">RN</text>
           </g>
           <line x1="128" y1="26" x2="128" y2="102" stroke="#C5DCE1" stroke-width="1.3" />
-          <text x="148" y="59" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="36" letter-spacing="0.3" fill="#135D74">Dr. Renato Nakamura</text>
-          <text x="150" y="83" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11.5" letter-spacing="3.2" fill="#092D3E">OTORRINOLARINGOLOGIA CLÍNICA</text>
-          <line x1="150" y1="96" x2="290" y2="96" stroke="#289FB8" stroke-width="1.8" stroke-linecap="round" />
-          <circle cx="301" cy="96" r="2.8" fill="#A8C982" />
-          <line x1="312" y1="96" x2="364" y2="96" stroke="#C5DCE1" stroke-width="1.3" stroke-linecap="round" />
+          <text x="148" y="59" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="34" letter-spacing="0.3" fill="#135D74">Doutor Renato Nakamura</text>
+          <text x="150" y="83" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11" letter-spacing="2.4" fill="#092D3E">ESPECIALISTA EM CABEÇA E PESCOÇO</text>
+          <line x1="150" y1="96" x2="310" y2="96" stroke="#289FB8" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="321" cy="96" r="2.8" fill="#A8C982" />
+          <line x1="332" y1="96" x2="394" y2="96" stroke="#C5DCE1" stroke-width="1.3" stroke-linecap="round" />
         </svg>
       </a>
 
@@ -65,19 +65,23 @@
         <ul class="nav-list">
           <li><a href="#care" class="nav-link">Áreas de Cuidado</a></li>
           <li><a href="#video" class="nav-link">Apresentação</a></li>
-          <li><a href="#consultorio" class="nav-link">Consultório</a></li>
+          <li><a href="#consultorio" class="nav-link">Equipamentos</a></li>
           <li><a href="#formacao" class="nav-link">Formação</a></li>
           <li><a href="#faq" class="nav-link">Dúvidas</a></li>
         </ul>
         <a
-          href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Renato%20Nakamura."
+          href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20agendamento%20com%20o%20Doutor%20Renato%20Nakamura"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-cta nav-cta"
         >
-          Agendar Consulta
+          <span>Agendar Consulta</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
         </a>
       </nav>
+    </div>
+    <div class="scroll-progress" aria-hidden="true">
+      <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
     </div>
   </header>
 
@@ -87,7 +91,7 @@
          ========================================================= -->
     <section class="hero" aria-labelledby="hero-title">
       <!-- 4 Arabescos Clássicos de Canto (Corner Flourishes) -->
-      <svg class="arabesque hero-corner corner-tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <svg class="arabesque hero-corner corner-tl" data-parallax="0.14" viewBox="0 0 220 220" fill="none" aria-hidden="true">
         <path d="M12 204C14 134 38 78 92 46C130 24 172 14 208 14" stroke="#C5DCE1" stroke-width="1.25" stroke-linecap="round" />
         <path d="M28 184C32 126 56 80 104 56C136 40 168 34 196 34" stroke="#A8C982" stroke-width="1.2" stroke-linecap="round" />
         <path d="M46 132C46 94 72 64 110 64C128 64 140 76 136 92C132 106 116 112 104 104" stroke="#C5DCE1" stroke-width="1.15" stroke-linecap="round" />
@@ -95,7 +99,7 @@
         <circle cx="92" cy="46" r="2.8" stroke="#A8C982" stroke-width="1.2" />
       </svg>
 
-      <svg class="arabesque hero-corner corner-tr" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <svg class="arabesque hero-corner corner-tr" data-parallax="0.14" viewBox="0 0 220 220" fill="none" aria-hidden="true">
         <path d="M12 204C14 134 38 78 92 46C130 24 172 14 208 14" stroke="#C5DCE1" stroke-width="1.25" stroke-linecap="round" />
         <path d="M28 184C32 126 56 80 104 56C136 40 168 34 196 34" stroke="#A8C982" stroke-width="1.2" stroke-linecap="round" />
         <path d="M46 132C46 94 72 64 110 64C128 64 140 76 136 92C132 106 116 112 104 104" stroke="#C5DCE1" stroke-width="1.15" stroke-linecap="round" />
@@ -103,7 +107,7 @@
         <circle cx="92" cy="46" r="2.8" stroke="#A8C982" stroke-width="1.2" />
       </svg>
 
-      <svg class="arabesque hero-corner corner-bl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <svg class="arabesque hero-corner corner-bl" data-parallax="-0.12" viewBox="0 0 220 220" fill="none" aria-hidden="true">
         <path d="M12 204C14 134 38 78 92 46C130 24 172 14 208 14" stroke="#C5DCE1" stroke-width="1.25" stroke-linecap="round" />
         <path d="M28 184C32 126 56 80 104 56C136 40 168 34 196 34" stroke="#A8C982" stroke-width="1.2" stroke-linecap="round" />
         <path d="M46 132C46 94 72 64 110 64C128 64 140 76 136 92C132 106 116 112 104 104" stroke="#C5DCE1" stroke-width="1.15" stroke-linecap="round" />
@@ -111,7 +115,7 @@
         <circle cx="92" cy="46" r="2.8" stroke="#A8C982" stroke-width="1.2" />
       </svg>
 
-      <svg class="arabesque hero-corner corner-br" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <svg class="arabesque hero-corner corner-br" data-parallax="-0.12" viewBox="0 0 220 220" fill="none" aria-hidden="true">
         <path d="M12 204C14 134 38 78 92 46C130 24 172 14 208 14" stroke="#C5DCE1" stroke-width="1.25" stroke-linecap="round" />
         <path d="M28 184C32 126 56 80 104 56C136 40 168 34 196 34" stroke="#A8C982" stroke-width="1.2" stroke-linecap="round" />
         <path d="M46 132C46 94 72 64 110 64C128 64 140 76 136 92C132 106 116 112 104 104" stroke="#C5DCE1" stroke-width="1.15" stroke-linecap="round" />
@@ -119,41 +123,98 @@
         <circle cx="92" cy="46" r="2.8" stroke="#A8C982" stroke-width="1.2" />
       </svg>
 
-      <div class="container hero-content">
-        <p class="hero-tag reveal">OTORRINOLARINGOLOGIA CLÍNICA · ADULTO E INFANTIL</p>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="hero-tag reveal">TRADIÇÃO EM DRACENA · DESDE 1995</p>
 
-        <h1 class="hero-title reveal" id="hero-title">
-          Cuidado preciso para você respirar, ouvir e dormir melhor.
-        </h1>
+          <h1 class="hero-title reveal" id="hero-title">
+            Mais de 30 anos atuando em Dracena. Tradição que atravessa gerações.
+          </h1>
 
-        <p class="hero-subtitle reveal">
-          Atendimento médico humanizado e investigação diagnóstica completa para queixas de ouvido, nariz, garganta e distúrbios do sono — sem pressa e com escuta atenta.
-        </p>
+          <p class="hero-subtitle reveal">
+            Desde 1995, o Dr. Renato Nakamura constrói uma história de cuidado na cidade, oferecendo atendimento médico em otorrinolaringologia e cabeça e pescoço com seriedade, acolhimento e respeito a cada paciente.
+          </p>
 
-        <!-- Divisor ornamental centralizado abaixo do subtítulo -->
-        <div class="hero-ornament reveal" aria-hidden="true">
-          <svg viewBox="0 0 360 28" fill="none">
-            <path d="M12 14H132" stroke="#C5DCE1" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
-            <path d="M228 14H348" stroke="#C5DCE1" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
-            <path d="M132 14C144 4 156 4 166 14C158 20 148 20 144 14" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
-            <path d="M228 14C216 4 204 4 194 14C202 20 212 20 216 14" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
-            <path d="M180 6L186 14L180 22L174 14Z" stroke="#C5DCE1" stroke-width="1.2" />
-            <circle cx="180" cy="14" r="2" fill="#A8C982" />
-          </svg>
+          <!-- Divisor ornamental centralizado abaixo do subtítulo -->
+          <div class="hero-ornament reveal" aria-hidden="true">
+            <svg viewBox="0 0 360 28" fill="none">
+              <path d="M12 14H132" stroke="#C5DCE1" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+              <path d="M228 14H348" stroke="#C5DCE1" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+              <path d="M132 14C144 4 156 4 166 14C158 20 148 20 144 14" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+              <path d="M228 14C216 4 204 4 194 14C202 20 212 20 216 14" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+              <path d="M180 6L186 14L180 22L174 14Z" stroke="#C5DCE1" stroke-width="1.2" />
+              <circle cx="180" cy="14" r="2" fill="#A8C982" />
+            </svg>
+          </div>
+
+          <div class="hero-actions reveal">
+            <a
+              href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20agendamento%20com%20o%20Doutor%20Renato%20Nakamura"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-cta btn-lg"
+            >
+              <span>Agendar Consulta pelo WhatsApp</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="tel:+551838214075" class="btn btn-outline-light btn-lg">
+              <span>Ligar para 18 38214075</span>
+            </a>
+          </div>
         </div>
 
-        <div class="hero-actions reveal">
-          <a
-            href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Renato%20Nakamura."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-cta btn-lg"
-          >
-            Agendar Consulta pelo WhatsApp <span aria-hidden="true">→</span>
-          </a>
-          <a href="#care" class="btn btn-outline-light btn-lg">
-            Conhecer Áreas de Atendimento
-          </a>
+        <div class="hero-portrait-wrap reveal reveal-scale">
+          <div class="hero-portrait-glow" data-parallax="-0.16" aria-hidden="true"></div>
+
+          <!-- Halo ornamental circular moderno atrás do retrato recortado -->
+          <svg class="hero-portrait-halo" data-parallax="-0.1" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+            <circle cx="210" cy="210" r="176" stroke="#C5DCE1" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.45" />
+            <circle cx="210" cy="210" r="154" stroke="#A8C982" stroke-width="1.35" opacity="0.42" />
+            <path d="M74 118C108 62 158 34 210 34C262 34 312 62 346 118" stroke="#289FB8" stroke-width="1.8" stroke-linecap="round" opacity="0.65" />
+          </svg>
+
+          <!-- Arabescos luminosos envolvendo os 4 cantos da composição do Hero -->
+          <svg class="arabesque frame-flourish frame-tl hero-portrait-flourish" data-parallax="0.08" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+            <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#C5DCE1" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#C5DCE1" stroke-width="1.15" stroke-linecap="round" />
+            <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
+          </svg>
+
+          <svg class="arabesque frame-flourish frame-tr hero-portrait-flourish" data-parallax="0.08" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+            <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#C5DCE1" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#C5DCE1" stroke-width="1.15" stroke-linecap="round" />
+            <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
+          </svg>
+
+          <svg class="arabesque frame-flourish frame-bl hero-portrait-flourish" data-parallax="-0.08" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+            <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#C5DCE1" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#C5DCE1" stroke-width="1.15" stroke-linecap="round" />
+            <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
+          </svg>
+
+          <svg class="arabesque frame-flourish frame-br hero-portrait-flourish" data-parallax="-0.08" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+            <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#C5DCE1" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#C5DCE1" stroke-width="1.15" stroke-linecap="round" />
+            <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
+          </svg>
+
+          <figure class="hero-portrait-figure" data-parallax="0.06">
+            <img
+              src="image.png_1e3bf24a.png"
+              alt="Doutor Renato Nakamura, médico otorrinolaringologista e especialista em cabeça e pescoço"
+              class="hero-portrait-img"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <figcaption class="hero-portrait-badge">
+              <span class="hero-portrait-name">Dr. Renato Nakamura</span>
+              <span class="hero-portrait-crm">CRM/SP 65795 · RQE 105103</span>
+            </figcaption>
+          </figure>
         </div>
 
         <div class="hero-credentials reveal" role="list" aria-label="Diferenciais do atendimento">
@@ -164,12 +225,12 @@
           <div class="credential-divider" aria-hidden="true"></div>
           <div class="credential-item" role="listitem">
             <span class="credential-dot" aria-hidden="true"></span>
-            <span>Atendimento adulto e pediátrico</span>
+            <span>Atendimento para todas as idades</span>
           </div>
           <div class="credential-divider" aria-hidden="true"></div>
           <div class="credential-item" role="listitem">
             <span class="credential-dot" aria-hidden="true"></span>
-            <span>Abordagem clínica individualizada</span>
+            <span>Consultas de 30 min · Abordagem clínica</span>
           </div>
         </div>
       </div>
@@ -180,23 +241,65 @@
          ========================================================= -->
     <section class="section section-light" id="care" aria-labelledby="care-title">
       <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">ESPECIALIDADE CLÍNICA</p>
-          <h2 class="section-title" id="care-title">Áreas de Cuidado Clínico</h2>
-          <div class="section-ornament" aria-hidden="true">
-            <svg viewBox="0 0 280 24" fill="none">
-              <path d="M4 12H96" stroke="#289FB8" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
-              <path d="M184 12H276" stroke="#289FB8" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
-              <path d="M96 12C106 4 118 4 126 12C118 18 110 18 106 12" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
-              <path d="M184 12C174 4 162 4 154 12C162 18 170 18 174 12" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
-              <circle cx="140" cy="12" r="2.6" fill="#289FB8" />
-              <circle cx="140" cy="12" r="6" stroke="#A8C982" stroke-width="1" />
+        <div class="care-intro">
+          <header class="section-header reveal reveal-left">
+            <p class="section-eyebrow">ESPECIALIDADE CLÍNICA</p>
+            <h2 class="section-title" id="care-title">Áreas de Cuidado Clínico</h2>
+            <div class="section-ornament ornament-left" aria-hidden="true">
+              <svg viewBox="0 0 280 24" fill="none">
+                <path d="M4 12H96" stroke="#289FB8" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+                <path d="M184 12H276" stroke="#289FB8" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+                <path d="M96 12C106 4 118 4 126 12C118 18 110 18 106 12" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+                <path d="M184 12C174 4 162 4 154 12C162 18 170 18 174 12" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+                <circle cx="140" cy="12" r="2.6" fill="#289FB8" />
+                <circle cx="140" cy="12" r="6" stroke="#A8C982" stroke-width="1" />
+              </svg>
+            </div>
+            <p class="section-lead">
+              Avaliação detalhada, investigação diagnóstica e acompanhamento para adultos e crianças em garganta, nariz, ouvido, distúrbios do sono, tireoide e cabeça e pescoço.
+            </p>
+          </header>
+
+          <div class="care-media-wrap reveal reveal-right">
+            <!-- Arabescos clássicos da página envolvendo a imagem com degradê nos cantos -->
+            <svg class="arabesque frame-flourish frame-tl" data-parallax="0.09" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+              <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#135D74" stroke-width="1.35" stroke-linecap="round" />
+              <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+              <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#135D74" stroke-width="1.15" stroke-linecap="round" />
+              <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
             </svg>
+
+            <svg class="arabesque frame-flourish frame-tr" data-parallax="0.09" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+              <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#135D74" stroke-width="1.35" stroke-linecap="round" />
+              <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+              <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#135D74" stroke-width="1.15" stroke-linecap="round" />
+              <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
+            </svg>
+
+            <svg class="arabesque frame-flourish frame-bl" data-parallax="-0.09" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+              <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#135D74" stroke-width="1.35" stroke-linecap="round" />
+              <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+              <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#135D74" stroke-width="1.15" stroke-linecap="round" />
+              <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
+            </svg>
+
+            <svg class="arabesque frame-flourish frame-br" data-parallax="-0.09" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+              <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#135D74" stroke-width="1.35" stroke-linecap="round" />
+              <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+              <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#135D74" stroke-width="1.15" stroke-linecap="round" />
+              <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
+            </svg>
+
+            <figure class="care-photo-stage" data-parallax="0.06">
+              <img
+                src="foto_01.PNG_e32e0bd3.jpg"
+                alt="Dr. Renato Nakamura realizando anotações clínicas em seu consultório"
+                class="care-photo-img"
+                loading="lazy"
+              />
+            </figure>
           </div>
-          <p class="section-lead">
-            Avaliação detalhada, exames diagnósticos em consultório e condutas clínicas baseadas em evidências para adultos e crianças.
-          </p>
-        </header>
+        </div>
 
         <div class="care-grid">
           <!-- Card 1: Nariz e Respiração -->
@@ -231,22 +334,7 @@
             </p>
           </article>
 
-          <!-- Card 3: Sono e Ronco -->
-          <article class="care-card glass-card reveal">
-            <div class="care-card-accent" aria-hidden="true"></div>
-            <div class="care-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M21 7.5A9.5 9.5 0 1 0 25.5 21A7.5 7.5 0 0 1 21 7.5Z" stroke="#135D74" stroke-width="1.4" stroke-linejoin="round" />
-                <path d="M21 10L22.5 12L24.5 12.5L22.5 13L21 15L19.5 13L17.5 12.5L19.5 12L21 10Z" stroke="#289FB8" stroke-width="1.2" stroke-linejoin="round" />
-              </svg>
-            </div>
-            <h3 class="care-card-title">Sono e Ronco</h3>
-            <p class="care-card-text">
-              Avaliação clínica do ronco, suspeita de apneia obstrutiva do sono, fadiga diurna e respiração bucal.
-            </p>
-          </article>
-
-          <!-- Card 4: Garganta e Voz -->
+          <!-- Card 3: Garganta, Voz e Sono -->
           <article class="care-card glass-card reveal">
             <div class="care-card-accent" aria-hidden="true"></div>
             <div class="care-icon" aria-hidden="true">
@@ -258,9 +346,25 @@
                 <path d="M26 13V19" stroke="#289FB8" stroke-width="1.4" stroke-linecap="round" />
               </svg>
             </div>
-            <h3 class="care-card-title">Garganta e Voz</h3>
+            <h3 class="care-card-title">Garganta, Voz e Sono</h3>
             <p class="care-card-text">
-              Rouquidão persistente (acima de 15 dias), faringites, amigdalites recorrentes, pigarro e manifestações laríngeas do refluxo.
+              Rouquidão persistente (acima de 15 dias), faringites, amigdalites recorrentes, refluxo laríngeo, ronco e apneia do sono.
+            </p>
+          </article>
+
+          <!-- Card 4: Cabeça, Pescoço e Tireoide -->
+          <article class="care-card glass-card reveal">
+            <div class="care-card-accent" aria-hidden="true"></div>
+            <div class="care-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="11" r="4.5" stroke="#135D74" stroke-width="1.4" />
+                <path d="M9.5 25C10.5 20.5 13 18.5 16 18.5C19 18.5 21.5 20.5 22.5 25" stroke="#289FB8" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M12.5 21.5C14 23 18 23 19.5 21.5" stroke="#A8C982" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="care-card-title">Cabeça, Pescoço e Tireoide</h3>
+            <p class="care-card-text">
+              Avaliação e investigação diagnóstica de alterações da tireoide, nódulos cervicais e doenças da região de cabeça e pescoço.
             </p>
           </article>
         </div>
@@ -268,40 +372,32 @@
     </section>
 
     <!-- =========================================================
-         4. SEÇÃO ESPAÇO PARA VÍDEO (#video)
+         4. SEÇÃO SÉRIE DE VÍDEOS DE APRESENTAÇÃO (#video)
          ========================================================= -->
     <section class="section section-light-band" id="video" aria-labelledby="video-title">
-      <div class="container video-layout">
-        <div class="video-copy reveal">
-          <p class="section-eyebrow">APRESENTAÇÃO</p>
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">APRESENTAÇÃO EM VÍDEO</p>
           <h2 class="section-title" id="video-title">
-            Escuta atenta e investigação diagnóstica no próprio consultório
+            Conheça sua trajetória e atendimento
           </h2>
-          <div class="section-ornament ornament-left" aria-hidden="true">
-            <svg viewBox="0 0 240 24" fill="none">
-              <path d="M2 12H84" stroke="#289FB8" stroke-width="1.1" stroke-linecap="round" opacity="0.6" />
-              <path d="M84 12C94 4 106 4 114 12C106 18 98 18 94 12" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
-              <circle cx="128" cy="12" r="2.6" fill="#289FB8" />
-              <circle cx="128" cy="12" r="6" stroke="#A8C982" stroke-width="1" />
-              <path d="M172 12C162 4 150 4 142 12C150 18 158 18 162 12" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
-              <path d="M172 12H238" stroke="#289FB8" stroke-width="1.1" stroke-linecap="round" opacity="0.6" />
+          <div class="section-ornament" aria-hidden="true">
+            <svg viewBox="0 0 280 24" fill="none">
+              <path d="M4 12H96" stroke="#289FB8" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+              <path d="M184 12H276" stroke="#289FB8" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+              <path d="M96 12C106 4 118 4 126 12C118 18 110 18 106 12" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+              <path d="M184 12C174 4 162 4 154 12C162 18 170 18 174 12" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
+              <circle cx="140" cy="12" r="2.6" fill="#289FB8" />
+              <circle cx="140" cy="12" r="6" stroke="#A8C982" stroke-width="1" />
             </svg>
           </div>
-          <p class="body-text">
-            Cada consulta é conduzida com tempo dedicado para compreender o histórico dos sintomas, os impactos no dia a dia e os exames necessários para um diagnóstico preciso.
+          <p class="section-lead">
+            Em quatro vídeos curtos, o Doutor Renato Nakamura apresenta o local da clínica em Dracena/SP, sua formação na FAMEMA, as queixas mais atendidas e a escolha pela especialidade.
           </p>
-          <p class="body-text">
-            Neste espaço de apresentação em vídeo, o Dr. Renato Nakamura compartilha como funciona a primeira avaliação clínica, o acolhimento de adultos e crianças e o acompanhamento contínuo.
-          </p>
-          <ul class="editorial-bullets">
-            <li>Consulta clínica estruturada e orientações claras ao paciente</li>
-            <li>Avaliação diagnóstica integrada na rotina do consultório</li>
-            <li>Plano de cuidado preventivo e acompanhamento personalizado</li>
-          </ul>
-        </div>
+        </header>
 
-        <div class="video-frame-wrap reveal">
-          <!-- Arabescos clássicos envolvendo as quinas superiores e inferiores da moldura de vídeo -->
+        <div class="videos-showcase-wrap">
+          <!-- Arabescos clássicos envolvendo a grade de vídeos -->
           <svg class="arabesque frame-flourish frame-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <path d="M8 112C10 66 28 32 68 16C84 10 98 8 112 8" stroke="#135D74" stroke-width="1.3" stroke-linecap="round" />
             <path d="M22 98C24 62 40 36 74 24" stroke="#A8C982" stroke-width="1.2" stroke-linecap="round" />
@@ -330,81 +426,182 @@
             <circle cx="68" cy="16" r="2.2" fill="#A8C982" />
           </svg>
 
-          <div class="video-card glass-card">
-            <div class="video-stage" id="video-stage">
-              <video
-                id="presentation-video"
-                class="presentation-video"
-                controls
-                preload="metadata"
-                playsinline
-              >
-                <source src="video-apresentacao.mp4" type="video/mp4" />
-                Seu navegador não suporta a reprodução de vídeo HTML5.
-              </video>
-
-              <!-- Overlay elegante sem foto humana enquanto nenhum vídeo estiver ativo -->
-              <div class="video-empty-state" id="video-empty-state">
-                <svg class="slot-corner-arabesque top-left" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-                  <path d="M4 60C8 28 28 8 60 4" stroke="#135D74" stroke-width="1.2" stroke-linecap="round" />
-                  <path d="M14 66C18 38 38 18 66 14" stroke="#A8C982" stroke-width="1.1" stroke-linecap="round" />
-                </svg>
-                <svg class="slot-corner-arabesque bottom-right" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-                  <path d="M68 12C64 44 44 64 12 68" stroke="#135D74" stroke-width="1.2" stroke-linecap="round" />
-                  <path d="M58 6C54 34 34 54 6 58" stroke="#A8C982" stroke-width="1.1" stroke-linecap="round" />
-                </svg>
-
-                <div class="video-placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 48 48" fill="none">
-                    <circle cx="24" cy="24" r="22" stroke="#135D74" stroke-width="1.4" stroke-dasharray="3 3" />
-                    <path d="M20 16.5L32 24L20 31.5V16.5Z" stroke="#289FB8" stroke-width="1.5" stroke-linejoin="round" />
-                  </svg>
-                </div>
-                <p class="video-placeholder-label">Vídeo de Apresentação · Dr. Renato Nakamura</p>
-                <p class="video-placeholder-hint">
-                  Pronto para receber <code>video-apresentacao.mp4</code> ou pré-visualizar um arquivo local.
-                </p>
-              </div>
-            </div>
-
-            <div class="video-toolbar">
-              <span class="video-status" id="video-status">Nenhum vídeo local selecionado</span>
-              <div class="video-toolbar-actions">
-                <label class="file-trigger" for="video-file-input">
-                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <path d="M10 13V4M10 4L6.5 7.5M10 4L13.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M4 13.5V15.5C4 16.05 4.45 16.5 5 16.5H15C15.55 16.5 16 16.05 16 15.5V13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                  </svg>
-                  Testar vídeo local
-                </label>
-                <input
-                  id="video-file-input"
-                  class="sr-only"
-                  type="file"
-                  accept="video/*"
-                />
+          <div class="videos-grid">
+            <!-- Vídeo 01: Local da Clínica -->
+            <article class="video-item-card glass-card reveal">
+              <div class="video-poster-frame">
+                <video
+                  class="vertical-video"
+                  preload="metadata"
+                  playsinline
+                  poster="assets/posters/01-local-da-clinica.jpg"
+                  aria-label="Vídeo 01: Conheça o Local da Clínica em Dracena - SP"
+                >
+                  <source src="Videos/Videos%20da%20Landing%20Page/01%20%E2%80%93%20Local%20da%20cl%C3%ADnica.mp4" type="video/mp4" />
+                  Seu navegador não suporta a reprodução de vídeo HTML5.
+                </video>
                 <button
                   type="button"
-                  class="btn-link-muted hidden"
-                  id="video-clear-btn"
+                  class="video-play-overlay"
+                  aria-label="Reproduzir vídeo 01: Conheça o Local da Clínica"
                 >
-                  Limpar
+                  <span class="video-play-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+                    </svg>
+                    <span>Assistir vídeo</span>
+                  </span>
                 </button>
               </div>
-            </div>
+              <div class="video-item-body">
+                <div class="video-item-meta">
+                  <span class="video-badge">01 · Localização</span>
+                  <span class="video-duration">16s</span>
+                </div>
+                <h3 class="video-item-title">Local da Clínica</h3>
+                <p class="video-item-desc">
+                  Atendimento no Instituto de Especialidade Médica — Rua 15 de Novembro, 138 · Centro, Dracena/SP.
+                </p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Rua+15+de+Novembro%2C+138%2C+Centro%2C+Dracena+-+SP"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="video-context-link"
+                >
+                  Abrir localização no mapa ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- Vídeo 02: Trajetória Acadêmica -->
+            <article class="video-item-card glass-card reveal">
+              <div class="video-poster-frame">
+                <video
+                  class="vertical-video"
+                  preload="metadata"
+                  playsinline
+                  poster="assets/posters/02-trajetoria-academica.jpg"
+                  aria-label="Vídeo 02: Trajetória Acadêmica na FAMEMA"
+                >
+                  <source src="Videos/Videos%20da%20Landing%20Page/02%20%E2%80%93%20Trajet%C3%B3ria%20acad%C3%AAmica.mp4" type="video/mp4" />
+                  Seu navegador não suporta a reprodução de vídeo HTML5.
+                </video>
+                <button
+                  type="button"
+                  class="video-play-overlay"
+                  aria-label="Reproduzir vídeo 02: Trajetória Acadêmica"
+                >
+                  <span class="video-play-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+                    </svg>
+                    <span>Assistir vídeo</span>
+                  </span>
+                </button>
+              </div>
+              <div class="video-item-body">
+                <div class="video-item-meta">
+                  <span class="video-badge">02 · Formação</span>
+                  <span class="video-duration">1min 07s</span>
+                </div>
+                <h3 class="video-item-title">Trajetória Acadêmica</h3>
+                <p class="video-item-desc">
+                  Graduação, residências médicas (1990–1995) e docência na FAMEMA até 2013.
+                </p>
+                <a href="#formacao" class="video-context-link">Ver trajetória completa →</a>
+              </div>
+            </article>
+
+            <!-- Vídeo 03: Casos e Queixas -->
+            <article class="video-item-card glass-card reveal">
+              <div class="video-poster-frame">
+                <video
+                  class="vertical-video"
+                  preload="metadata"
+                  playsinline
+                  poster="assets/posters/03-casos-e-queixas.jpg"
+                  aria-label="Vídeo 03: Casos e Queixas Mais Atendidas"
+                >
+                  <source src="Videos/Videos%20da%20Landing%20Page/03%20%E2%80%93%20Casos%20e%20queixas.mp4" type="video/mp4" />
+                  Seu navegador não suporta a reprodução de vídeo HTML5.
+                </video>
+                <button
+                  type="button"
+                  class="video-play-overlay"
+                  aria-label="Reproduzir vídeo 03: Casos e Queixas"
+                >
+                  <span class="video-play-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+                    </svg>
+                    <span>Assistir vídeo</span>
+                  </span>
+                </button>
+              </div>
+              <div class="video-item-body">
+                <div class="video-item-meta">
+                  <span class="video-badge">03 · Atendimento</span>
+                  <span class="video-duration">31s</span>
+                </div>
+                <h3 class="video-item-title">Casos e Queixas</h3>
+                <p class="video-item-desc">
+                  Principais atendimentos em garganta, nariz, ouvido, cabeça e pescoço e tireoide.
+                </p>
+                <a href="#care" class="video-context-link">Ver áreas de cuidado →</a>
+              </div>
+            </article>
+
+            <!-- Vídeo 04: Escolha da Especialidade -->
+            <article class="video-item-card glass-card reveal">
+              <div class="video-poster-frame">
+                <video
+                  class="vertical-video"
+                  preload="metadata"
+                  playsinline
+                  poster="assets/posters/04-escolha-da-especialidade.jpg"
+                  aria-label="Vídeo 04: Por Que Escolhi a Otorrinolaringologia"
+                >
+                  <source src="Videos/Videos%20da%20Landing%20Page/04%20%E2%80%93%20Escolha%20da%20especialidade.mp4" type="video/mp4" />
+                  Seu navegador não suporta a reprodução de vídeo HTML5.
+                </video>
+                <button
+                  type="button"
+                  class="video-play-overlay"
+                  aria-label="Reproduzir vídeo 04: Escolha da Especialidade"
+                >
+                  <span class="video-play-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+                    </svg>
+                    <span>Assistir vídeo</span>
+                  </span>
+                </button>
+              </div>
+              <div class="video-item-body">
+                <div class="video-item-meta">
+                  <span class="video-badge">04 · Vocação</span>
+                  <span class="video-duration">20s</span>
+                </div>
+                <h3 class="video-item-title">Escolha da Especialidade</h3>
+                <p class="video-item-desc">
+                  A integração entre a prática clínico-cirúrgica em otorrinolaringologia e a formação acadêmica.
+                </p>
+                <a href="#contato" class="video-context-link">Agendar avaliação →</a>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         5. SEÇÃO GALERIA DO CONSULTÓRIO / ATENDIMENTO NA PRÁTICA (#consultorio)
+         5. SEÇÃO EQUIPAMENTOS DIAGNÓSTICOS (#consultorio)
          ========================================================= -->
     <section class="section section-mineral" id="consultorio" aria-labelledby="consultorio-title">
       <div class="container">
         <header class="section-header reveal">
-          <p class="section-eyebrow">AMBIENTE &amp; PRÁTICA MÉDICA</p>
-          <h2 class="section-title" id="consultorio-title">Atendimento e Estrutura do Consultório</h2>
+          <p class="section-eyebrow">EXAMES &amp; TECNOLOGIA NO CONSULTÓRIO</p>
+          <h2 class="section-title" id="consultorio-title">Equipamentos Diagnósticos</h2>
           <div class="section-ornament" aria-hidden="true">
             <svg viewBox="0 0 280 24" fill="none">
               <path d="M4 12H96" stroke="#289FB8" stroke-width="1.1" stroke-linecap="round" opacity="0.6" />
@@ -416,7 +613,15 @@
             </svg>
           </div>
           <p class="section-lead">
-            Espaços reservados para os registros atuais do consultório, equipamentos diagnósticos e rotina de atendimento. Clique em qualquer moldura para pré-visualizar as fotografias reais.
+            Recursos e aparelhos utilizados no <strong>Instituto de Especialidade Médica</strong>, na
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Rua+15+de+Novembro%2C+138%2C+Centro%2C+Dracena+-+SP"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-location-link"
+            >
+              Rua 15 de Novembro, 138 · Centro, Dracena/SP (ver no mapa ↗)</a>,
+            para investigação clínica e exames diagnósticos durante a consulta.
           </p>
         </header>
 
@@ -433,7 +638,7 @@
                 <path d="M52 6C48 32 32 48 6 52" stroke="#A8C982" stroke-width="1.1" stroke-linecap="round" />
               </svg>
 
-              <img class="slot-preview hidden" alt="Pré-visualização da Foto 01: Atendimento Clínico" />
+              <img class="slot-preview hidden" alt="Pré-visualização da Foto 01: Equipamento Diagnóstico" />
 
               <span class="slot-empty-content">
                 <span class="slot-camera-icon" aria-hidden="true">
@@ -444,7 +649,7 @@
                     <circle cx="26.5" cy="14.5" r="1.4" fill="#A8C982" />
                   </svg>
                 </span>
-                <span class="slot-caption">Foto 01 · Atendimento Clínico</span>
+                <span class="slot-caption">Foto 01 · Equipamento Diagnóstico</span>
                 <span class="slot-subcaption">Clique para selecionar imagem</span>
               </span>
             </label>
@@ -509,7 +714,7 @@
                 <path d="M52 6C48 32 32 48 6 52" stroke="#A8C982" stroke-width="1.1" stroke-linecap="round" />
               </svg>
 
-              <img class="slot-preview hidden" alt="Pré-visualização da Foto 03: Ambiente de Consulta" />
+              <img class="slot-preview hidden" alt="Pré-visualização da Foto 03: Aparelho de Avaliação" />
 
               <span class="slot-empty-content">
                 <span class="slot-camera-icon" aria-hidden="true">
@@ -520,7 +725,7 @@
                     <circle cx="26.5" cy="14.5" r="1.4" fill="#A8C982" />
                   </svg>
                 </span>
-                <span class="slot-caption">Foto 03 · Ambiente de Consulta</span>
+                <span class="slot-caption">Foto 03 · Aparelho de Avaliação</span>
                 <span class="slot-subcaption">Clique para selecionar imagem</span>
               </span>
             </label>
@@ -543,30 +748,30 @@
          ========================================================= -->
     <section class="section section-light-band" id="formacao" aria-labelledby="formacao-title">
       <div class="container formation-layout">
-        <div class="formation-media reveal">
+        <div class="formation-media reveal reveal-left">
           <!-- Arabescos clássicos envolvendo todas as quinas da moldura da foto -->
-          <svg class="arabesque frame-flourish frame-tl" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+          <svg class="arabesque frame-flourish frame-tl" data-parallax="0.09" viewBox="0 0 130 130" fill="none" aria-hidden="true">
             <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#135D74" stroke-width="1.35" stroke-linecap="round" />
             <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
             <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#135D74" stroke-width="1.15" stroke-linecap="round" />
             <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
           </svg>
 
-          <svg class="arabesque frame-flourish frame-tr" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+          <svg class="arabesque frame-flourish frame-tr" data-parallax="0.09" viewBox="0 0 130 130" fill="none" aria-hidden="true">
             <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#135D74" stroke-width="1.35" stroke-linecap="round" />
             <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
             <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#135D74" stroke-width="1.15" stroke-linecap="round" />
             <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
           </svg>
 
-          <svg class="arabesque frame-flourish frame-bl" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+          <svg class="arabesque frame-flourish frame-bl" data-parallax="-0.09" viewBox="0 0 130 130" fill="none" aria-hidden="true">
             <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#135D74" stroke-width="1.35" stroke-linecap="round" />
             <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
             <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#135D74" stroke-width="1.15" stroke-linecap="round" />
             <circle cx="74" cy="16" r="2.4" fill="#A8C982" />
           </svg>
 
-          <svg class="arabesque frame-flourish frame-br" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+          <svg class="arabesque frame-flourish frame-br" data-parallax="-0.09" viewBox="0 0 130 130" fill="none" aria-hidden="true">
             <path d="M8 122C10 70 30 34 74 16C90 10 106 8 122 8" stroke="#135D74" stroke-width="1.35" stroke-linecap="round" />
             <path d="M24 106C26 66 44 38 82 24" stroke="#A8C982" stroke-width="1.25" stroke-linecap="round" />
             <path d="M20 50C34 50 44 38 44 26C44 16 34 10 26 16" stroke="#135D74" stroke-width="1.15" stroke-linecap="round" />
@@ -574,11 +779,11 @@
           </svg>
 
           <div class="portrait-frame">
-            <div class="portrait-offset-border" aria-hidden="true"></div>
-            <figure class="portrait-figure">
+            <div class="portrait-offset-border" data-parallax="-0.07" aria-hidden="true"></div>
+            <figure class="portrait-figure" data-parallax="0.05">
               <img
                 src="dr-renato-nakamura.jpg"
-                alt="Retrato de formatura do Dr. Renato Nakamura, médico otorrinolaringologista"
+                alt="Retrato de formatura do Doutor Renato Nakamura, médico especialista em cabeça e pescoço"
                 class="portrait-img"
                 loading="lazy"
               />
@@ -586,9 +791,9 @@
           </div>
         </div>
 
-        <div class="formation-copy reveal">
+        <div class="formation-copy reveal reveal-right">
           <p class="section-eyebrow">FORMAÇÃO &amp; TRAJETÓRIA MÉDICA</p>
-          <h2 class="section-title" id="formacao-title">Dr. Renato Nakamura</h2>
+          <h2 class="section-title" id="formacao-title">Doutor Renato Nakamura</h2>
 
           <div class="section-ornament ornament-left" aria-hidden="true">
             <svg viewBox="0 0 240 24" fill="none">
@@ -602,12 +807,12 @@
           </div>
 
           <div class="crm-badges" aria-label="Registros profissionais">
-            <span class="crm-badge">CRM/SP [Número]</span>
-            <span class="crm-badge">RQE [Número]</span>
+            <span class="crm-badge">CRM/SP 65795</span>
+            <span class="crm-badge">RQE 105103 · Cabeça e Pescoço</span>
           </div>
 
           <p class="body-text">
-            Dedicação contínua à otorrinolaringologia clínica, unindo formação acadêmica sólida e atualização constante para oferecer diagnósticos criteriosos e tratamento individualizado a pacientes de todas as idades.
+            Formação médica consolidada na Faculdade de Medicina de Marília (FAMEMA), unindo atuação clínico-cirúrgica e trajetória acadêmica no atendimento a pacientes de todas as idades no <strong>Instituto de Especialidade Médica</strong>, em Dracena/SP.
           </p>
 
           <ul class="trajectory-list">
@@ -615,35 +820,42 @@
               <span class="trajectory-marker" aria-hidden="true"></span>
               <div>
                 <strong>Graduação em Medicina</strong>
-                <span>[Nome da Universidade / Faculdade de Medicina · Ano]</span>
+                <span>Faculdade de Medicina de Marília — FAMEMA · 1984 – 1989</span>
+              </div>
+            </li>
+            <li class="trajectory-item">
+              <span class="trajectory-marker" aria-hidden="true"></span>
+              <div>
+                <strong>Residência Médica em Cirurgia Geral</strong>
+                <span>Hospital da FAMEMA · 1990 – 1991</span>
+              </div>
+            </li>
+            <li class="trajectory-item">
+              <span class="trajectory-marker" aria-hidden="true"></span>
+              <div>
+                <strong>Residência Médica em Cabeça e Pescoço</strong>
+                <span>Hospital da FAMEMA · 1992 – 1993</span>
               </div>
             </li>
             <li class="trajectory-item">
               <span class="trajectory-marker" aria-hidden="true"></span>
               <div>
                 <strong>Residência Médica em Otorrinolaringologia</strong>
-                <span>[Hospital ou Instituição de Residência · Ano]</span>
+                <span>Hospital da FAMEMA · 1994 – 1995</span>
               </div>
             </li>
             <li class="trajectory-item">
               <span class="trajectory-marker" aria-hidden="true"></span>
               <div>
-                <strong>Título de Especialista em Otorrinolaringologia</strong>
-                <span>Associação Brasileira de Otorrinolaringologia e Cervico-Facial (ABORL-CCF) · [Ano]</span>
-              </div>
-            </li>
-            <li class="trajectory-item">
-              <span class="trajectory-marker" aria-hidden="true"></span>
-              <div>
-                <strong>Aprimoramento &amp; Educação Continuada</strong>
-                <span>[Áreas de aprofundamento clínico, sono, otoneurologia ou pediatria · Ano]</span>
+                <strong>Docência Universitária</strong>
+                <span>Faculdade de Medicina de Marília — FAMEMA · 2005 – 2013</span>
               </div>
             </li>
           </ul>
 
           <div class="formation-actions">
             <a
-              href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Renato%20Nakamura."
+              href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20agendamento%20com%20o%20Doutor%20Renato%20Nakamura"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-cta"
@@ -861,7 +1073,7 @@
         <header class="contact-header reveal">
           <p class="hero-tag">AGENDAMENTO DE CONSULTAS</p>
           <h2 class="contact-title" id="contato-title">
-            Agende sua avaliação em Otorrinolaringologia Clínica
+            Agende sua avaliação clínica
           </h2>
           <div class="section-ornament ornament-left" aria-hidden="true">
             <svg viewBox="0 0 260 24" fill="none">
@@ -874,51 +1086,77 @@
             </svg>
           </div>
           <p class="contact-subtitle">
-            Entre em contato pelo WhatsApp para verificar disponibilidade de horários para atendimento adulto ou infantil.
+            Entre em contato pelo telefone fixo ou pelo WhatsApp para verificar disponibilidade de horários para pacientes de todas as idades.
           </p>
         </header>
 
         <div class="contact-cards">
           <div class="contact-card reveal">
-            <span class="contact-card-label">Endereço do Consultório</span>
+            <span class="contact-card-label">Localização &amp; Telefone</span>
             <p class="contact-card-value">
-              [Rua / Avenida, Número · Sala / Conjunto]<br />
-              [Bairro · Cidade - SP · CEP 00000-000]
+              <strong>Instituto de Especialidade Médica</strong><br />
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Rua+15+de+Novembro%2C+138%2C+Centro%2C+Dracena+-+SP"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-location-link"
+                aria-label="Abrir localização da clínica no Google Maps: Rua 15 de Novembro, 138, Centro, Dracena - SP"
+              >
+                Rua 15 de Novembro, 138 · Centro<br />
+                Dracena - SP · Ver no mapa ↗
+              </a><br />
+              <a href="tel:+551838214075" class="contact-phone-link">Telefone do Instituto: (18) 3821-4075</a>
+              <button
+                type="button"
+                class="copy-phone-btn"
+                data-copy-phone="(18) 3821-4075"
+                aria-label="Copiar telefone (18) 3821-4075"
+              >
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="9" height="10" rx="1.8" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M5 13H4.5A1.5 1.5 0 0 1 3 11.5v-7A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span>Copiar</span>
+              </button>
             </p>
           </div>
 
           <div class="contact-card reveal">
             <span class="contact-card-label">Horário de Atendimento</span>
             <p class="contact-card-value">
-              [Segunda a Sexta-feira]<br />
-              [08h00 às 18h00 · Mediante agendamento]
+              08h às 11h · 13h às 18h<br />
+              Consultas com duração média de 30 min
             </p>
           </div>
 
           <div class="contact-card reveal">
-            <span class="contact-card-label">Modalidade de Atendimento</span>
+            <span class="contact-card-label">Modalidade &amp; Convênios</span>
             <p class="contact-card-value">
-              [Atendimento Particular]<br />
-              [Recibo para reembolso · Convênios a consultar]
+              Particular · Oeste Saúde · Unimed<br />
+              Agendamento por telefone ou WhatsApp (a definir)
             </p>
           </div>
         </div>
 
         <div class="contact-cta-wrap reveal">
           <a
-            href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Renato%20Nakamura."
+            href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20agendamento%20com%20o%20Doutor%20Renato%20Nakamura"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-cta btn-xl"
           >
-            Agendar Consulta pelo WhatsApp <span aria-hidden="true">→</span>
+            <span>Agendar Consulta pelo WhatsApp</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="tel:+551838214075" class="btn btn-outline-light btn-xl">
+            <span>Ligar para 18 38214075</span>
           </a>
         </div>
       </div>
 
       <footer class="ethical-footer">
         <div class="container footer-inner">
-          <svg class="footer-logo" viewBox="0 0 540 128" fill="none" role="img" aria-label="Dr. Renato Nakamura — Otorrinolaringologia Clínica">
+          <svg class="footer-logo" viewBox="0 0 600 128" fill="none" role="img" aria-label="Doutor Renato Nakamura — Especialista em Cabeça e Pescoço">
             <g transform="translate(8, 12)">
               <circle cx="52" cy="52" r="48" stroke="#C5DCE1" stroke-width="1.8" />
               <circle cx="52" cy="52" r="42" stroke="#289FB8" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7" />
@@ -929,14 +1167,14 @@
               <text x="52" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="34" letter-spacing="1.5" fill="#F6F8F8">RN</text>
             </g>
             <line x1="128" y1="26" x2="128" y2="102" stroke="#C5DCE1" stroke-width="1.3" opacity="0.5" />
-            <text x="148" y="59" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="36" letter-spacing="0.3" fill="#FFFFFF">Dr. Renato Nakamura</text>
-            <text x="150" y="83" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11.5" letter-spacing="3.2" fill="#A8C982">OTORRINOLARINGOLOGIA CLÍNICA</text>
-            <line x1="150" y1="96" x2="290" y2="96" stroke="#289FB8" stroke-width="1.8" stroke-linecap="round" />
-            <circle cx="301" cy="96" r="2.8" fill="#A8C982" />
-            <line x1="312" y1="96" x2="364" y2="96" stroke="#C5DCE1" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+            <text x="148" y="59" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="34" letter-spacing="0.3" fill="#FFFFFF">Doutor Renato Nakamura</text>
+            <text x="150" y="83" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11" letter-spacing="2.4" fill="#A8C982">ESPECIALISTA EM CABEÇA E PESCOÇO</text>
+            <line x1="150" y1="96" x2="310" y2="96" stroke="#289FB8" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="321" cy="96" r="2.8" fill="#A8C982" />
+            <line x1="332" y1="96" x2="394" y2="96" stroke="#C5DCE1" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
           </svg>
           <p class="footer-brand">
-            <strong>Dr. Renato Nakamura</strong> · Otorrinolaringologia Clínica · CRM/SP [Número] · RQE [Número]
+            <strong>Doutor Renato Nakamura</strong> · Especialista em Cabeça e Pescoço · CRM/SP 65795 · RQE 105103
           </p>
           <p class="footer-cfm">
             Conteúdo de caráter exclusivamente informativo e educativo, em conformidade com as normas do Conselho Federal de Medicina (CFM). As informações apresentadas não substituem a consulta médica presencial nem constituem diagnóstico ou prescrição individualizada.
@@ -945,6 +1183,8 @@
       </footer>
     </section>
   </main>
+
+  <div class="ui-toast" id="ui-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="script.js"></script>
 </body>

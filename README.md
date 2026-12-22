@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36378502/README.md)
 # Dr. Renato Nakamura — Otorrinolaringologia Clínica
 
 Landing Page institucional, suíte de logotipo vetorial e materiais de apoio editorial para o médico otorrinolaringologista **Dr. Renato Nakamura** (atendimento clínico adulto e infantil).
