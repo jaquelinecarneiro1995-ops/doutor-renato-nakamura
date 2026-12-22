@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exportar Logotipos em PNG Transparente — Dr. Renato Nakamura</title>
+  <link rel="icon" type="image/svg+xml" href="monograma-rn.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-saline: #F6F8F8;
+      --bg-mineral: #EFE4D6;
+      --ocean-deep: #135D74;
+      --abyssal-night: #092D3E;
+      --luminous-teal: #289FB8;
+      --botanical-green: #A8C982;
+      --border-subtle: #C5DCE1;
+      --grad-hero: linear-gradient(135deg, #092D3E 0%, #135D74 60%, #1E7E96 100%);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--abyssal-night);
+      background: linear-gradient(180deg, #F6F8F8 0%, #E6EFF1 100%);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--grad-hero);
+      color: #FFFFFF;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid rgba(197, 220, 225, 0.35);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .pill {
+      display: inline-block;
+      background-color: var(--botanical-green);
+      color: var(--abyssal-night);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 0.35rem 0 0;
+      font-size: 0.9rem;
+      color: rgba(246, 248, 248, 0.88);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--luminous-teal);
+      color: var(--abyssal-night);
+    }
+
+    .btn-primary:hover {
+      background-color: #35B0CA;
+    }
+
+    .btn-outline {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-subtle);
+      color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      margin: 0;
+    }
+
+    .dims {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ocean-deep);
+      background-color: var(--bg-mineral);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* Grade quadriculada indicando transparência alfa real */
+    .checkerboard {
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      min-height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(45deg, #E6EFF1 25%, transparent 25%),
+        linear-gradient(-45deg, #E6EFF1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #E6EFF1 75%),
+        linear-gradient(-45deg, transparent 75%, #E6EFF1 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    .checkerboard.dark-preview {
+      background-color: #092D3E;
+      background-image:
+        linear-gradient(45deg, #135D74 25%, transparent 25%),
+        linear-gradient(-45deg, #135D74 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #135D74 75%),
+        linear-gradient(-45deg, transparent 75%, #135D74 75%);
+    }
+
+    canvas {
+      max-width: 100%;
+      max-height: 150px;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .filename {
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--abyssal-night);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 0.95rem;
+      font-size: 0.8125rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="pill">Luminous Tide 2027 · PNG Transparente</span>
+        <h1>Exportação de Logotipos em PNG Transparente</h1>
+        <p class="subtitle">
+          Arquivos gerados em alta resolução com fundo 100% transparente (canal alfa) e tipografia oficial incorporada.
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <a href="../index.html" class="btn btn-outline">← Voltar ao Site</a>
+        <a href="manual-identidade-visual.html" class="btn btn-outline">Manual Visual</a>
+        <button type="button" class="btn btn-primary" id="download-all-btn">
+          Baixar Todos os PNGs
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">01 · Principal Horizontal (Claro)</h2>
+          <span class="dims">1740 × 384 px</span>
+        </div>
+        <div class="checkerboard">
+          <canvas id="canvas-claro" width="1740" height="384" aria-label="Logotipo principal fundo claro PNG transparente"></canvas>
+        </div>
+        <div class="card-footer">
+          <span class="filename">logo-principal-claro.png</span>
+          <button type="button" class="btn btn-primary btn-sm" data-download="canvas-claro" data-file="logo-principal-claro.png">
+            Baixar PNG
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">02 · Principal Horizontal (Escuro)</h2>
+          <span class="dims">1740 × 384 px</span>
+        </div>
+        <div class="checkerboard dark-preview">
+          <canvas id="canvas-escuro" width="1740" height="384" aria-label="Logotipo principal negativo PNG transparente"></canvas>
+        </div>
+        <div class="card-footer">
+          <span class="filename">logo-principal-escuro.png</span>
+          <button type="button" class="btn btn-primary btn-sm" data-download="canvas-escuro" data-file="logo-principal-escuro.png">
+            Baixar PNG
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">03 · Versão Vertical / Empilhada</h2>
+          <span class="dims">1080 × 660 px</span>
+        </div>
+        <div class="checkerboard">
+          <canvas id="canvas-vertical" width="1080" height="660" aria-label="Logotipo vertical PNG transparente"></canvas>
+        </div>
+        <div class="card-footer">
+          <span class="filename">logo-vertical.png</span>
+          <button type="button" class="btn btn-primary btn-sm" data-download="canvas-vertical" data-file="logo-vertical.png">
+            Baixar PNG
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">04 · Ícone / Monograma RN</h2>
+          <span class="dims">512 × 512 px</span>
+        </div>
+        <div class="checkerboard">
+          <canvas id="canvas-monograma" width="512" height="512" aria-label="Ícone monograma RN PNG transparente"></canvas>
+        </div>
+        <div class="card-footer">
+          <span class="filename">monograma-rn.png</span>
+          <button type="button" class="btn btn-primary btn-sm" data-download="canvas-monograma" data-file="monograma-rn.png">
+            Baixar PNG
+          </button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    function drawEmblem(ctx, cx, cy, scale, darkMode) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      const primary = darkMode ? "#C5DCE1" : "#135D74";
+      const dashed = darkMode ? "rgba(40, 159, 184, 0.72)" : "#C5DCE1";
+      const textFill = darkMode ? "#F6F8F8" : "#135D74";
+
+      // Círculo externo
+      ctx.beginPath();
+      ctx.arc(0, 0, 48, 0, Math.PI * 2);
+      ctx.strokeStyle = primary;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Círculo interno tracejado
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 42, 0, Math.PI * 2);
+      ctx.strokeStyle = dashed;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.restore();
+
+      // Arco botânico superior
+      ctx.beginPath();
+      ctx.moveTo(-30, -26);
+      ctx.bezierCurveTo(-16, -40, 16, -40, 30, -26);
+      ctx.strokeStyle = "#A8C982";
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Arco luminoso inferior
+      ctx.beginPath();
+      ctx.moveTo(-30, 26);
+      ctx.bezierCurveTo(-16, 40, 16, 40, 30, 26);
+      ctx.strokeStyle = "#289FB8";
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Ondas laterais
+      ctx.beginPath();
+      ctx.moveTo(-36, 0);
+      ctx.bezierCurveTo(-31, -6, -25, -6, -21, 0);
+      ctx.strokeStyle = "#289FB8";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(21, 0);
+      ctx.bezierCurveTo(25, -6, 31, -6, 36, 0);
+      ctx.strokeStyle = "#A8C982";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Monograma RN
+      ctx.fillStyle = textFill;
+      ctx.font = "700 34px 'Cormorant Garamond', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("RN", 0, 2);
+
+      ctx.restore();
+    }
+
+    function drawHorizontalLogo(canvasId, darkMode) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.save();
+      ctx.scale(3, 3); // 580x128 lógico -> 1740x384 físico
+
+      drawEmblem(ctx, 60, 64, 1, darkMode);
+
+      // Filete vertical
+      ctx.beginPath();
+      ctx.moveTo(130, 26);
+      ctx.lineTo(130, 102);
+      ctx.strokeStyle = darkMode ? "rgba(197, 220, 225, 0.5)" : "#C5DCE1";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Título
+      ctx.fillStyle = darkMode ? "#FFFFFF" : "#135D74";
+      ctx.font = "700 31px 'Cormorant Garamond', Georgia, serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText("Dr. Renato Nakamura", 150, 58);
+
+      // Subtítulo
+      ctx.fillStyle = darkMode ? "#A8C982" : "#092D3E";
+      ctx.font = "600 11.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("O T O R R I N O L A R I N G O L O G I A   C L Í N I C A", 152, 82);
+
+      // Sub-filete
+      ctx.beginPath();
+      ctx.moveTo(152, 95);
+      ctx.lineTo(292, 95);
+      ctx.strokeStyle = "#289FB8";
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(303, 95, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = "#A8C982";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(314, 95);
+      ctx.lineTo(366, 95);
+      ctx.strokeStyle = darkMode ? "rgba(197, 220, 225, 0.65)" : "#C5DCE1";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawVerticalLogo(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.save();
+      ctx.scale(3, 3); // 360x220 lógico -> 1080x660 físico
+
+      drawEmblem(ctx, 180, 64, 0.96, false);
+
+      ctx.fillStyle = "#135D74";
+      ctx.font = "700 32px 'Cormorant Garamond', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText("Dr. Renato Nakamura", 180, 152);
+
+      ctx.fillStyle = "#092D3E";
+      ctx.font = "600 10.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("O T O R R I N O L A R I N G O L O G I A   C L Í N I C A", 180, 176);
+
+      ctx.beginPath();
+      ctx.moveTo(88, 194);
+      ctx.lineTo(164, 194);
+      ctx.strokeStyle = "#289FB8";
+      ctx.lineWidth = 1.4;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(180, 194, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = "#A8C982";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(196, 194);
+      ctx.lineTo(272, 194);
+      ctx.strokeStyle = "#289FB8";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawMonogramIcon(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.save();
+      ctx.translate(256, 256);
+      ctx.scale(4.2, 4.2);
+
+      // Disco suave branco salino interno mantendo exterior 100% transparente
+      ctx.beginPath();
+      ctx.arc(0, 0, 52, 0, Math.PI * 2);
+      ctx.fillStyle = "#F6F8F8";
+      ctx.fill();
+
+      ctx.restore();
+
+      drawEmblem(ctx, 256, 256, 4.4, false);
+    }
+
+    function downloadCanvas(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    document.fonts.ready.then(() => {
+      drawHorizontalLogo("canvas-claro", false);
+      drawHorizontalLogo("canvas-escuro", true);
+      drawVerticalLogo("canvas-vertical");
+      drawMonogramIcon("canvas-monograma");
+    });
+
+    document.querySelectorAll("[data-download]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        downloadCanvas(btn.dataset.download, btn.dataset.file);
+      });
+    });
+
+    document.getElementById("download-all-btn").addEventListener("click", () => {
+      const items = [
+        ["canvas-claro", "logo-principal-claro.png"],
+        ["canvas-escuro", "logo-principal-escuro.png"],
+        ["canvas-vertical", "logo-vertical.png"],
+        ["canvas-monograma", "monograma-rn.png"]
+      ];
+      items.forEach(([id, file], idx) => {
+        setTimeout(() => downloadCanvas(id, file), idx * 220);
+      });
+    });
+  </script>
+</body>
+</html>

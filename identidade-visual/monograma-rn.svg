@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Monograma RN — Dr. Renato Nakamura">
+  <circle cx="60" cy="60" r="54" fill="#F6F8F8" stroke="#135D74" stroke-width="2" />
+  <circle cx="60" cy="60" r="47" stroke="#C5DCE1" stroke-width="1.2" stroke-dasharray="3 3" />
+  <path d="M27 31C42 16 78 16 93 31" stroke="#A8C982" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M27 89C42 104 78 104 93 89" stroke="#289FB8" stroke-width="2" stroke-linecap="round" />
+  <path d="M20 60C25 53 31 53 36 60" stroke="#289FB8" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M84 60C89 53 95 53 100 60" stroke="#A8C982" stroke-width="1.6" stroke-linecap="round" />
+  <text
+    x="60"
+    y="70"
+    text-anchor="middle"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-weight="700"
+    font-size="38"
+    letter-spacing="1.5"
+    fill="#135D74"
+  >RN</text>
+</svg>
