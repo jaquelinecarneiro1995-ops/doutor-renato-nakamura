@@ -86,14 +86,3 @@ Com o servidor ativo, acesse no navegador:
 3. **Foco exclusivamente clínico (CFM):** Todo o conteúdo aborda investigação diagnóstica, prevenção e acompanhamento clínico em otorrinolaringologia (adulto e infantil), sem menção a cirurgias.
 
 ---
-
-## Checklist Antes de Publicar
-
-Substitua os marcadores provisórios em `index.html` usando os dados coletados via `coleta-informacoes-landing-page.html`:
-
-- [ ] Atualizar `CRM/SP [Número]` e `RQE [Número]` (seção `#formacao` e rodapé ético).
-- [ ] Atualizar os links do WhatsApp (`https://wa.me/5500000000000...`) nos botões da Navbar, Hero, Formação e Contato.
-- [ ] Preencher os dados acadêmicos em `#formacao` (Graduação, Residência Médica, ano do título ABORL-CCF e aprimoramentos).
-- [ ] Preencher endereço completo, horários e modalidades de atendimento nos cards de `#contato`.
-- [ ] Adicionar o arquivo `video-apresentacao.mp4` na raiz (ou atualizar o `<source>` em `#video`).
-- [ ] Inserir as 3 fotografias reais do consultório na seção `#consultorio` (`Foto 01 · Atendimento Clínico`, `Foto 02 · Exames no Consultório` e `Foto 03 · Ambiente de Consulta`).
