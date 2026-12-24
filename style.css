@@ -1080,153 +1080,186 @@ figure {
 }
 
 /* ==========================================================================
-   5. SEÇÃO GALERIA DO CONSULTÓRIO (#consultorio — SLOTS VAZIOS 4:3)
+   5. SEÇÃO EXAMES REALIZADOS NA PRÓPRIA CLÍNICA (#consultorio)
    ========================================================================== */
-.gallery-grid {
+.exams-layout {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 2.25rem;
+  align-items: center;
 }
 
-.media-slot {
+.exams-cards {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 1.2rem;
 }
 
-.media-slot-frame {
+.exam-card {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background-color: var(--glass-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1.5px dashed var(--ocean-deep);
   border-radius: var(--radius-md);
+  padding: 1.45rem 1.55rem 1.5rem;
   overflow: hidden;
-  cursor: pointer;
-  transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    background-color var(--transition-smooth);
 }
 
-.media-slot-frame:hover {
+.exam-card:hover {
+  transform: translateY(-4px);
   border-color: var(--luminous-teal);
-  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 16px 32px rgba(19, 93, 116, 0.12);
 }
 
-.slot-corner-arabesque {
-  position: absolute;
-  width: 58px;
-  height: 58px;
-  opacity: 0.28;
-  pointer-events: none;
+.exam-card:hover .care-card-accent {
+  height: 4px;
+  filter: brightness(1.08);
 }
 
-.slot-corner-arabesque.top-left {
-  top: 6px;
-  left: 6px;
-}
-
-.slot-corner-arabesque.bottom-right {
-  right: 6px;
-  bottom: 6px;
-}
-
-.slot-empty-content {
-  position: relative;
-  z-index: 1;
+.exam-card-head {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  padding: 1.25rem;
+  gap: 0.9rem;
+  margin-bottom: 0.65rem;
 }
 
-.slot-camera-icon {
-  width: 50px;
-  height: 50px;
+.exam-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 50%;
   border: 1px solid var(--border-subtle);
+  border-radius: 50%;
   background-color: var(--bg-saline);
-  margin-bottom: 0.85rem;
   transition:
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.3s ease,
+    border-color 0.3s ease,
     box-shadow 0.3s ease;
 }
 
-.media-slot-frame:hover .slot-camera-icon {
-  transform: scale(1.1) rotate(-4deg);
+.exam-card:hover .exam-icon {
+  transform: scale(1.08) rotate(-5deg);
+  background-color: rgba(40, 159, 184, 0.16);
   border-color: var(--luminous-teal);
-  background-color: rgba(40, 159, 184, 0.14);
-  box-shadow: 0 6px 16px rgba(19, 93, 116, 0.14);
+  box-shadow: 0 6px 14px rgba(40, 159, 184, 0.22);
 }
 
-.slot-camera-icon svg {
-  width: 26px;
-  height: 26px;
-  transition: transform 0.3s ease;
+.exam-icon svg {
+  width: 24px;
+  height: 24px;
 }
 
-.media-slot-frame:hover .slot-camera-icon svg {
-  transform: scale(1.06);
-}
-
-.slot-caption {
+.exam-card-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.55rem;
+  line-height: 1.15;
   color: var(--ocean-deep);
-  line-height: 1.2;
 }
 
-.slot-subcaption {
-  font-size: 0.78rem;
-  font-weight: 500;
+.exam-card-text {
+  font-size: 0.95rem;
+  line-height: 1.62;
   color: var(--abyssal-night);
-  opacity: 0.78;
-  margin-top: 0.3rem;
 }
 
-.slot-preview {
+.exams-media {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+.exams-photo-frame {
+  position: relative;
+  z-index: 1;
+}
+
+.exams-photo-offset-border {
   position: absolute;
-  inset: 0;
+  inset: 14px -14px 44px 14px;
+  border: 1.5px solid var(--ocean-deep);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.exams-photo-box {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-saline);
+  box-shadow: 0 18px 36px rgba(19, 93, 116, 0.12);
+}
+
+.exams-photo-img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
-  z-index: 2;
+  object-position: center 48%;
 }
 
-.media-slot.is-filled .media-slot-frame {
-  border-style: solid;
-  border-color: var(--ocean-deep);
-}
-
-.media-slot.is-filled .slot-empty-content {
-  display: none;
-}
-
-.slot-reset-btn {
-  align-self: flex-end;
-  background-color: var(--glass-bg);
-  border: 1px solid var(--border-subtle);
+.exams-photo-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding: 0.72rem 1rem;
   border-radius: var(--radius-sm);
-  padding: 0.28rem 0.65rem;
-  font-size: 0.75rem;
-  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
   color: var(--ocean-deep);
-  cursor: pointer;
 }
 
-.slot-reset-btn:hover {
-  border-color: var(--luminous-teal);
+.exams-caption-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--botanical-green);
+  box-shadow: 0 0 0 3px rgba(168, 201, 130, 0.3);
+}
+
+.exams-closing {
+  position: relative;
+  z-index: 1;
+  margin-top: 2.5rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.exams-closing-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.38rem;
+  line-height: 1.35;
+  color: var(--ocean-deep);
+  max-width: 660px;
+}
+
+.exams-closing-btn {
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -1741,14 +1774,14 @@ figure {
 
 .care-card:nth-child(2),
 .video-item-card:nth-child(2),
-.media-slot:nth-child(2),
+.exam-card:nth-child(2),
 .contact-card:nth-child(2) {
   --reveal-delay: 90ms;
 }
 
 .care-card:nth-child(3),
 .video-item-card:nth-child(3),
-.media-slot:nth-child(3),
+.exam-card:nth-child(3),
 .contact-card:nth-child(3) {
   --reveal-delay: 180ms;
 }
@@ -1777,8 +1810,8 @@ figure {
   .btn::before,
   .care-card,
   .care-icon,
-  .media-slot-frame,
-  .slot-camera-icon,
+  .exam-card,
+  .exam-icon,
   .trajectory-item,
   .trajectory-marker,
   .contact-card,
@@ -1822,10 +1855,6 @@ figure {
   .videos-grid {
     grid-template-columns: repeat(2, 1fr);
     justify-content: stretch;
-  }
-
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .contact-cards {
@@ -1931,8 +1960,15 @@ figure {
     gap: 1.25rem;
   }
 
-  .gallery-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .exams-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3.25rem;
+  }
+
+  .exams-closing {
+    flex-direction: row;
+    align-items: center;
+    padding: 1.75rem 2.25rem;
   }
 
   .formation-layout {
